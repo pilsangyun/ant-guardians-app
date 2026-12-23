@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>개미 수호단</title>
+  <link rel="icon" type="image/png" href="./assets/icon_192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    html, body, #stage-root {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d0805;
+      touch-action: none;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-BXLAZRFE.js"></script>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#3b1f0d" />
+  <script>window.__AG_BUILD__={"target":"pwa","defaultLang":"ko","adsEnabled":false};</script>
+</head>
+<body>
+  <div id="stage-root"></div>
+  <!-- Headless Ant Guardians Simulation Core (Zero DOM dependency) -->
+  <script src="./engine/data.js"></script>
+  <script src="./engine/storage.js"></script>
+  <script src="./engine/audio.js"></script>
+  <script src="./engine/tunnel_battle.js"></script>
+  <script src="./engine/expose_globals.js"></script>
+  <!-- 100% WebGL2 PixiJS v8 Game & In-Canvas UI -->
+  <script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
+</body>
+</html>

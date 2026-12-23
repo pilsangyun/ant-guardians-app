@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>개인정보처리방침 | 개미 수호단 (Ant Guardians)</title>
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-alt: #fcfaf6;
+      --text: #1f242d;
+      --text-muted: #5b6472;
+      --border: #e5dfd5;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-border: #f59e0b;
+      --link: #9a3412;
+      --ph-bg: #fff7ed;
+      --ph-border: #fb923c;
+      --ph-text: #9a3412;
+      --shadow: 0 8px 28px rgba(31, 36, 45, 0.06);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #13161b;
+        --surface: #1b2028;
+        --surface-alt: #212731;
+        --text: #eef1f5;
+        --text-muted: #a3aebf;
+        --border: #2e3644;
+        --accent: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.14);
+        --accent-border: rgba(245, 158, 11, 0.45);
+        --link: #fbbf24;
+        --ph-bg: rgba(251, 146, 60, 0.16);
+        --ph-border: rgba(251, 146, 60, 0.55);
+        --ph-text: #fdba74;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .doc-switch {
+      font-size: 13px;
+      color: var(--link);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-weight: 600;
+    }
+
+    .doc-switch:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 28px auto 56px;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 34px;
+    }
+
+    .doc-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    .doc-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 27px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .meta-grid strong { color: var(--text); }
+
+    .notice-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 18px 0 24px;
+      font-size: 14px;
+    }
+
+    .toc {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .toc ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 4px 18px;
+    }
+
+    .toc a {
+      color: var(--link);
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+
+    .toc a:hover { text-decoration: underline; }
+
+    section {
+      margin-top: 28px;
+      scroll-margin-top: 76px;
+    }
+
+    h2 {
+      font-size: 18.5px;
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 15.5px;
+      margin: 16px 0 8px;
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+
+    ul, ol {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    a { color: var(--link); }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      min-width: 520px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .ph {
+      display: inline-block;
+      background: var(--ph-bg);
+      color: var(--ph-text);
+      border: 1px dashed var(--ph-border);
+      border-radius: 5px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .lang-pane[hidden] { display: none !important; }
+
+    footer {
+      max-width: 880px;
+      margin: 20px auto 0;
+      padding: 0 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .card { padding: 22px 18px; }
+      h1 { font-size: 22px; }
+      h2 { font-size: 17px; }
+      .topbar-inner { padding: 10px 14px; }
+    }
+
+    @media print {
+      .topbar, .toc { display: none; }
+      body { background: #ffffff; color: #000000; }
+      .card { box-shadow: none; border: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-badge" aria-hidden="true">🐜</span>
+        <span id="brand-title">개미 수호단 · 법적 고지</span>
+      </a>
+      <div class="controls">
+        <a id="terms-link" class="doc-switch" href="./terms.html">이용약관 보기</a>
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===================== KOREAN VERSION ===================== -->
+    <article id="pane-ko" class="card lang-pane" lang="ko">
+      <div class="doc-header">
+        <span class="doc-kicker">개인정보처리방침 · Privacy Policy</span>
+        <h1>개미 수호단 개인정보처리방침</h1>
+        <div class="meta-grid">
+          <span><strong>서비스명:</strong> 개미 수호단: 땅굴 미로 디펜스 (Ant Guardians)</span>
+          <span><strong>운영자:</strong> <span class="ph">타이니 콜로니 게임즈 (Tiny Colony Games)</span></span>
+          <span><strong>시행일:</strong> <span class="ph">2026년 12월 14일</span></span>
+          <span><strong>문의:</strong> <span class="ph">antguardians.help@gmail.com</span></span>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>핵심 요약:</strong> 《개미 수호단》은 별도의 회원가입을 요구하지 않으며, 이용자의 이름·전화번호·결제 카드 번호를 직접 수집하지 않습니다. 게임 진행 데이터는 이용자 기기(로컬 저장소)에 저장되며, 광고 제공·인앱 결제·서비스 개선을 위해 플랫폼 및 제3자 SDK가 최소한의 기기·이용 정보를 처리할 수 있습니다.
+      </div>
+
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ul>
+          <li><a href="#ko-1">1. 수집·저장하는 정보 항목 및 방법</a></li>
+          <li><a href="#ko-2">2. 정보의 이용 목적</a></li>
+          <li><a href="#ko-3">3. 제3자 SDK 제공 및 국외 이전 안내</a></li>
+          <li><a href="#ko-4">4. 로컬 저장 데이터 및 보유·삭제 방법</a></li>
+          <li><a href="#ko-5">5. 맞춤형 광고 거부 및 동의 관리</a></li>
+          <li><a href="#ko-6">6. 아동의 개인정보 보호</a></li>
+          <li><a href="#ko-7">7. 이용자의 권리 및 행사 방법</a></li>
+          <li><a href="#ko-8">8. 문의처 및 방침 변경 고지</a></li>
+        </ul>
+      </nav>
+
+      <section id="ko-1">
+        <h2>1. 수집·저장하는 정보 항목 및 방법</h2>
+        <p><span class="ph">타이니 콜로니 게임즈 (Tiny Colony Games)</span>(이하 "운영자")은 「개인정보 보호법」 등 관련 법령을 준수하며, 서비스 제공에 필요한 최소한의 정보만을 처리합니다. 본 게임은 별도 계정 가입 절차 없이 이용할 수 있습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>처리 항목</th>
+                <th>저장·처리 주체</th>
+                <th>수집·저장 목적</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>로컬 게임 세이브</strong></td>
+                <td>보유 개미·보물·재화, 스테이지 기록, 일일 보상·출석 기록, 사운드·언어 설정, 구매 적용 상태(주문 ID 일부)</td>
+                <td>이용자 기기 내부 저장소 (<code>localStorage</code> / 앱 저장소)</td>
+                <td>게임 이어하기, 로컬 진행 상태 유지, 중복 지급 방지</td>
+              </tr>
+              <tr>
+                <td><strong>광고 SDK 정보</strong></td>
+                <td>광고 식별자(ADID/IDFA), IP 주소, 기기 모델·OS 버전, 언어, 광고 노출·클릭·시청 완료 여부</td>
+                <td>광고 플랫폼 및 SDK 제공사</td>
+                <td>보상형·전면 광고 송출, 성과 측정, 부정 클릭 방지</td>
+              </tr>
+              <tr>
+                <td><strong>인앱 결제 정보</strong></td>
+                <td>스토어/플랫폼 주문 번호, 상품 SKU, 결제 일시, 구매·환불 상태 <em>(신용카드 번호 등 결제 수단 정보는 운영자가 수집하지 않음)</em></td>
+                <td>결제 플랫폼 (Google Play, Apple App Store, 토스 등)</td>
+                <td>유료 상품 지급, 미결 주문 복구, 영구 상품 구매 복원, 환불 대응</td>
+              </tr>
+              <tr>
+                <td><strong>서비스 분석 정보</strong></td>
+                <td>무작위 익명 식별자(<code>anon_id</code>), 세션 길이, 스테이지 도달 기록, 오류·크래시 로그, 앱 버전</td>
+                <td>분석 도구 제공사 또는 플랫폼 대시보드</td>
+                <td>게임 밸런스 개선, 버그 수정, 서비스 안정성 확보</td>
+              </tr>
+              <tr>
+                <td><strong>온라인 멀티플레이</strong><br><em>(온라인 모드 제공 빌드에 한함)</em></td>
+                <td>이용자가 입력한 임시 닉네임, 매칭 룸 코드, 전투 동기화 패킷, 접속 IP 주소</td>
+                <td>게임 중계 서버</td>
+                <td>실시간 협동·대전 매칭, 동기화, 비정상 트래픽 차단</td>
+              </tr>
+              <tr>
+                <td><strong>고객 문의</strong></td>
+                <td>이메일 주소, 문의 내용, 첨부 스크린샷·기기 정보(이용자가 직접 발송한 경우)</td>
+                <td>운영자 고객지원 메일</td>
+                <td>문의 응대, 오류 확인 및 분쟁 처리</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ko-2">
+        <h2>2. 정보의 이용 목적</h2>
+        <ul>
+          <li>게임 플레이 기능 제공, 진행 데이터 로컬 저장 및 복원</li>
+          <li>보상형·전면 광고의 안정적 제공 및 광고 부정행위 방지</li>
+          <li>인앱 결제 상품의 정상 지급, 미결 주문 복구, 구매 복원 및 청약철회 지원</li>
+          <li>오류 분석, 난이도 밸런스 조정, 서비스 품질 개선 및 통계 작성</li>
+          <li>이용자 문의 응대, 약관 위반·데이터 변조 등 부정 이용 방지</li>
+        </ul>
+      </section>
+
+      <section id="ko-3">
+        <h2>3. 제3자 SDK 제공 및 국외 이전 안내</h2>
+        <p>본 게임은 출시 채널(앱인토스, 웹 게임 포털, Android, iOS)에 따라 아래의 플랫폼 및 제3자 SDK를 선택적으로 포함합니다. 실제 이용 중인 빌드에 포함된 제공사만 동작하며, 각 제공사의 데이터 처리 기준은 해당 제공사의 개인정보처리방침을 따릅니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>제공사 / SDK</th>
+                <th>적용 채널</th>
+                <th>주요 목적</th>
+                <th>소재 국가 (이전)</th>
+                <th>정책 링크</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>비바리퍼블리카 (앱인토스 SDK)</strong></td>
+                <td>토스 앱인토스</td>
+                <td>인앱 광고 송출, 토스 인앱결제(IAP)</td>
+                <td>대한민국</td>
+                <td><a href="https://toss.im/docs/51584" target="_blank" rel="noopener noreferrer">토스 개인정보처리방침</a></td>
+              </tr>
+              <tr>
+                <td><strong>CrazyGames BV</strong></td>
+                <td>CrazyGames 웹 포털</td>
+                <td>포털 광고 송출, 게임플레이 지표 연동</td>
+                <td>벨기에 / EU·미국</td>
+                <td><a href="https://www.crazygames.com/privacy-policy" target="_blank" rel="noopener noreferrer">CrazyGames Privacy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Google LLC (AdMob / Play Billing / Firebase Analytics)</strong></td>
+                <td>Android / iOS / 자체 웹</td>
+                <td>광고 제공, 결제 처리, 오류·이용 통계 분석</td>
+                <td>미국 (네트워크를 통한 수시 전송)</td>
+                <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Apple Inc. (App Store / StoreKit)</strong></td>
+                <td>iOS</td>
+                <td>인앱결제 처리 및 구매 복원</td>
+                <td>미국</td>
+                <td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>이용자는 기기 설정 또는 각 플랫폼의 개인정보 관리 메뉴를 통해 제3자 SDK의 광고 추적 및 국외 이전을 수반하는 맞춤형 광고를 거부할 수 있습니다. 다만 결제·필수 보안 처리가 거부될 경우 일부 유료 기능 이용이 제한될 수 있습니다.</p>
+      </section>
+
+      <section id="ko-4">
+        <h2>4. 로컬 저장 데이터 및 보유·삭제 방법</h2>
+        <ul>
+          <li><strong>로컬 세이브:</strong> 개미 성장, 보유 재화, 설정 등 모든 진행 데이터는 운영자 서버가 아닌 <strong>이용자 기기 내부</strong>에 저장됩니다. 이용자는 게임 내 <strong>[설정 &gt; 데이터 초기화]</strong> 기능을 사용하거나 앱 삭제·브라우저 사이트 데이터 삭제를 통해 언제든지 즉시 삭제할 수 있습니다.</li>
+          <li><strong>고객 문의 기록:</strong> 문의 처리 완료 후 관련 법령(전자상거래법 등)에 따라 소비자 불만·분쟁처리 기록 3년 등 법정 보존 기간이 적용되는 경우 해당 기간 동안 보관 후 파기합니다.</li>
+          <li><strong>온라인 서버 로그(온라인 모드 제공 시):</strong> 부정 이용 방지 및 장애 분석을 위해 최대 <span class="ph">해당 없음 (오프라인 로컬 저장 기반 · 별도 개인 서버 로그 미보유)</span> 보관 후 자동 파기합니다. <em>(v1 오프라인 단일 빌드에는 운영자 게임 서버가 연동되지 않습니다.)</em></li>
+          <li><strong>제3자 SDK 수집 정보:</strong> 각 SDK 제공사의 보존 정책에 따라 관리·파기됩니다.</li>
+        </ul>
+      </section>
+
+      <section id="ko-5">
+        <h2>5. 맞춤형 광고 거부 및 동의 관리</h2>
+        <p>이용자는 언제든지 맞춤형 광고(관심 기반 광고)를 제한하거나 광고 식별자를 재설정할 수 있습니다.</p>
+        <ul>
+          <li><strong>Android:</strong> 설정 &gt; Google &gt; 광고 &gt; 광고 ID 재설정 또는 삭제</li>
+          <li><strong>iOS:</strong> 설정 &gt; 개인정보 보호 및 보안 &gt; 추적 (앱 최초 실행 시 ATT 추적 허용 팝업에서 거부 가능)</li>
+          <li><strong>유럽경제지역(EEA)·영국(GDPR):</strong> 해당 지역 이용자에게는 최초 실행 시 동의 관리 팝업(CMP/UMP)을 통해 맞춤형 광고 동의 여부를 확인하며, 설정에서 언제든 변경할 수 있습니다.</li>
+          <li><strong>미국 캘리포니아(CCPA/CPRA):</strong> 운영자는 이용자의 개인정보를 금전적 대가로 판매하지 않으며, 이용자는 개인정보 접근·삭제 및 맞춤형 광고 공유 거부(Opt-out)를 요청할 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section id="ko-6">
+        <h2>6. 아동의 개인정보 보호</h2>
+        <p>본 게임은 전체 연령이 즐길 수 있는 캐주얼 게임이나, 만 14세 미만 아동(미국 등 해외 법령 기준 만 13세 미만, 이하 "아동")으로부터 개인을 식별할 수 있는 정보를 의도적으로 수집하지 않습니다. 만약 법정대리인의 동의 없이 아동의 개인정보가 수집된 사실을 인지하신 경우 아래 문의 이메일로 연락해 주시면 확인 즉시 파기 조치를 취하겠습니다.</p>
+      </section>
+
+      <section id="ko-7">
+        <h2>7. 이용자의 권리 및 행사 방법</h2>
+        <p>이용자(또는 만 14세 미만 아동의 법정대리인)는 언제든지 운영자가 보유한 개인정보에 대해 열람, 정정, 삭제, 처리정지를 요청할 수 있습니다. 기기 내 로컬 데이터는 직접 초기화·삭제할 수 있으며, 문의 이메일 또는 기타 처리 내역에 관한 요청은 <span class="ph">antguardians.help@gmail.com</span>로 접수하시면 지체 없이 조치하겠습니다.</p>
+      </section>
+
+      <section id="ko-8">
+        <h2>8. 문의처 및 방침 변경 고지</h2>
+        <ul>
+          <li><strong>운영자(상호):</strong> <span class="ph">타이니 콜로니 게임즈 (Tiny Colony Games)</span></li>
+          <li><strong>개인정보 보호 및 고객 문의 이메일:</strong> <span class="ph">antguardians.help@gmail.com</span></li>
+          <li><strong>방침 변경:</strong> 법령, 서비스 기능, 포함 SDK 변경 등으로 본 방침이 수정되는 경우 시행 전 본 페이지 및 게임 내 공지를 통해 안내합니다.</li>
+        </ul>
+        <p><strong>부칙:</strong> 본 개인정보처리방침은 <span class="ph">2026년 12월 14일</span>부터 시행됩니다.</p>
+      </section>
+    </article>
+
+    <!-- ===================== ENGLISH VERSION ===================== -->
+    <article id="pane-en" class="card lang-pane" lang="en" hidden>
+      <div class="doc-header">
+        <span class="doc-kicker">Privacy Policy · Legal Notice</span>
+        <h1>Ant Guardians Privacy Policy</h1>
+        <div class="meta-grid">
+          <span><strong>Service:</strong> Ant Guardians: Maze Defense</span>
+          <span><strong>Operator:</strong> <span class="ph">Tiny Colony Games</span></span>
+          <span><strong>Effective Date:</strong> <span class="ph">December 14, 2026</span></span>
+          <span><strong>Contact:</strong> <span class="ph">antguardians.help@gmail.com</span></span>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>Summary:</strong> <em>Ant Guardians</em> does not require account registration and does not directly collect your name, phone number, or payment card details. Your game progress is stored locally on your device. Depending on the platform build, third-party platform and advertising/analytics SDKs may process limited technical data to deliver ads, process purchases, and improve game stability.
+      </div>
+
+      <nav class="toc" aria-label="Table of Contents">
+        <p class="toc-title">Contents</p>
+        <ul>
+          <li><a href="#en-1">1. Information Stored &amp; Processed</a></li>
+          <li><a href="#en-2">2. How Information Is Used</a></li>
+          <li><a href="#en-3">3. Third-Party SDKs &amp; International Transfers</a></li>
+          <li><a href="#en-4">4. Local Save Data, Retention &amp; Deletion</a></li>
+          <li><a href="#en-5">5. Ad Personalization &amp; Privacy Controls</a></li>
+          <li><a href="#en-6">6. Children's Privacy (COPPA / Korean PIPA)</a></li>
+          <li><a href="#en-7">7. Your Privacy Rights</a></li>
+          <li><a href="#en-8">8. Contact &amp; Policy Updates</a></li>
+        </ul>
+      </nav>
+
+      <section id="en-1">
+        <h2>1. Information Stored &amp; Processed</h2>
+        <p><span class="ph">Tiny Colony Games</span> ("Operator", "we", "us") respects your privacy and limits data processing to what is strictly necessary to operate <em>Ant Guardians</em>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Data Elements</th>
+                <th>Storage / Processor</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Local Game Save</strong></td>
+                <td>Ant upgrades, treasures, in-game currencies, stage progress, daily check-ins, audio/language preferences, purchase unlock flags</td>
+                <td>Your device local storage (<code>localStorage</code> / app storage)</td>
+                <td>Save and resume game progress, prevent duplicate reward grants</td>
+              </tr>
+              <tr>
+                <td><strong>Advertising SDK Data</strong></td>
+                <td>Advertising ID (ADID/IDFA), IP address, device model, OS version, language, ad impression/click/completion signals</td>
+                <td>Ad networks &amp; game portal SDKs</td>
+                <td>Serve rewarded &amp; interstitial ads, measure performance, prevent fraud</td>
+              </tr>
+              <tr>
+                <td><strong>In-App Purchases</strong></td>
+                <td>Store order ID, SKU, purchase timestamp, fulfillment/refund status <em>(we never receive your credit card or banking info)</em></td>
+                <td>Platform billing (Google Play, Apple App Store, Toss, etc.)</td>
+                <td>Deliver paid items, recover pending orders, restore permanent purchases, process refunds</td>
+              </tr>
+              <tr>
+                <td><strong>Analytics &amp; Diagnostics</strong></td>
+                <td>Random anonymous identifier (<code>anon_id</code>), session duration, gameplay milestones, crash/error logs, app version</td>
+                <td>Analytics providers or portal dashboards</td>
+                <td>Fix bugs, tune game balance, maintain performance</td>
+              </tr>
+              <tr>
+                <td><strong>Online Multiplayer</strong><br><em>(Only on builds with online mode enabled)</em></td>
+                <td>User-entered temporary nickname, room code, match state packets, IP address</td>
+                <td>Matchmaking relay server</td>
+                <td>Real-time co-op/PvP sync and abuse prevention</td>
+              </tr>
+              <tr>
+                <td><strong>Customer Support</strong></td>
+                <td>Email address, inquiry text, and optional screenshots/device info voluntarily sent by you</td>
+                <td>Operator support inbox</td>
+                <td>Respond to inquiries and resolve technical or billing issues</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="en-2">
+        <h2>2. How Information Is Used</h2>
+        <ul>
+          <li>Operate core gameplay and maintain local save data on your device</li>
+          <li>Deliver optional rewarded ads and limited interstitial ads while preventing invalid traffic</li>
+          <li>Process in-app purchases, restore non-consumable items, and handle refund inquiries</li>
+          <li>Diagnose crashes, analyze game balance, and improve user experience</li>
+          <li>Respond to player support requests and prevent tampering or fraudulent activity</li>
+        </ul>
+      </section>
+
+      <section id="en-3">
+        <h2>3. Third-Party SDKs &amp; International Transfers</h2>
+        <p>Depending on the distribution channel (Apps in Toss, CrazyGames, Google Play, Apple App Store), only the SDKs integrated into that specific build are active. Each provider processes data under its own privacy policy, which may involve processing on servers located in the United States, the European Union, or South Korea.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Provider / SDK</th>
+                <th>Channel</th>
+                <th>Purpose</th>
+                <th>Region</th>
+                <th>Policy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CrazyGames BV</strong></td>
+                <td>CrazyGames Web Portal</td>
+                <td>Portal ads &amp; gameplay lifecycle metrics</td>
+                <td>Belgium / EU &amp; US</td>
+                <td><a href="https://www.crazygames.com/privacy-policy" target="_blank" rel="noopener noreferrer">CrazyGames Privacy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Viva Republica (Apps in Toss SDK)</strong></td>
+                <td>Toss Mini-App (KR)</td>
+                <td>In-app ads &amp; Toss IAP billing</td>
+                <td>South Korea</td>
+                <td><a href="https://toss.im/docs/51584" target="_blank" rel="noopener noreferrer">Toss Privacy Policy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Google LLC (AdMob / Play Billing / Firebase Analytics)</strong></td>
+                <td>Android / iOS / Web</td>
+                <td>Ads, billing, crash &amp; gameplay analytics</td>
+                <td>United States</td>
+                <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy</a></td>
+              </tr>
+              <tr>
+                <td><strong>Apple Inc. (App Store / StoreKit)</strong></td>
+                <td>iOS</td>
+                <td>In-app purchase processing &amp; restoration</td>
+                <td>United States</td>
+                <td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="en-4">
+        <h2>4. Local Save Data, Retention &amp; Deletion</h2>
+        <ul>
+          <li><strong>Local Save Data:</strong> Game progress is stored solely on your device. You can erase all local progress at any time via the in-game <strong>Settings &gt; Reset Data</strong> option, by uninstalling the app, or by clearing browser site data.</li>
+          <li><strong>Support Records:</strong> Support emails are retained only as long as needed to resolve your inquiry or comply with applicable statutory retention obligations (e.g., up to 3 years for consumer dispute records under Korean law where applicable).</li>
+          <li><strong>Server Logs (Online Builds Only):</strong> Temporary network logs are retained for up to <span class="ph">N/A (offline local storage only; no personal server logs retained)</span> for security and diagnostics, then automatically deleted. <em>(Offline v1 builds do not connect to an operator game server.)</em></li>
+          <li><strong>Third-Party SDK Data:</strong> Retained and deleted according to each provider's published retention policy.</li>
+        </ul>
+      </section>
+
+      <section id="en-5">
+        <h2>5. Ad Personalization &amp; Privacy Controls</h2>
+        <p>You can limit personalized advertising or reset your advertising identifier at any time:</p>
+        <ul>
+          <li><strong>Android:</strong> Settings &gt; Google &gt; Ads &gt; Reset or Delete advertising ID</li>
+          <li><strong>iOS:</strong> Settings &gt; Privacy &amp; Security &gt; Tracking (you may also decline App Tracking Transparency prompts on first launch)</li>
+          <li><strong>EEA / UK (GDPR):</strong> Eligible users are presented with a consent dialog (CMP/UMP) to manage ad personalization preferences and may withdraw consent at any time.</li>
+          <li><strong>California (CCPA / CPRA):</strong> We do not sell your personal information for monetary consideration. You may opt out of cross-context behavioral advertising through platform privacy settings or by contacting us.</li>
+        </ul>
+      </section>
+
+      <section id="en-6">
+        <h2>6. Children's Privacy</h2>
+        <p>While <em>Ant Guardians</em> is designed to be enjoyed by general audiences, we do not knowingly collect personally identifiable information from children under the age of 13 (or under 14 in South Korea, or the applicable age of digital consent in your jurisdiction). If you believe a child has provided personal information to us without parental consent, please contact <span class="ph">antguardians.help@gmail.com</span> and we will promptly delete it.</p>
+      </section>
+
+      <section id="en-7">
+        <h2>7. Your Privacy Rights</h2>
+        <p>Depending on your jurisdiction, you may have the right to request access to, correction of, deletion of, or restriction of processing of personal data we hold about you. You can delete local game data directly on your device, and send any other privacy request to <span class="ph">antguardians.help@gmail.com</span>.</p>
+      </section>
+
+      <section id="en-8">
+        <h2>8. Contact &amp; Policy Updates</h2>
+        <ul>
+          <li><strong>Operator:</strong> <span class="ph">Tiny Colony Games</span></li>
+          <li><strong>Privacy &amp; Support Email:</strong> <span class="ph">antguardians.help@gmail.com</span></li>
+          <li><strong>Updates:</strong> We may update this Privacy Policy to reflect changes in laws, features, or SDKs. Material changes will be posted on this page with an updated Effective Date.</li>
+        </ul>
+        <p><strong>Effective Date:</strong> <span class="ph">December 14, 2026</span></p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <p id="footer-copy">© <span class="ph">타이니 콜로니 게임즈 (Tiny Colony Games)</span> · 개미 수호단 (Ant Guardians) · <a id="footer-terms-link" href="./terms.html">이용약관</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      var paneKo = document.getElementById("pane-ko");
+      var paneEn = document.getElementById("pane-en");
+      var buttons = document.querySelectorAll(".lang-btn");
+      var brandTitle = document.getElementById("brand-title");
+      var termsLink = document.getElementById("terms-link");
+      var footerCopy = document.getElementById("footer-copy");
+
+      function getInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var q = (params.get("lang") || "").toLowerCase();
+          if (q === "ko" || q === "en") return q;
+        } catch (e) {}
+        try {
+          var saved = localStorage.getItem("ant_guardians_legal_lang");
+          if (saved === "ko" || saved === "en") return saved;
+        } catch (e) {}
+        var nav = (navigator.language || "ko").toLowerCase();
+        return nav.indexOf("ko") === 0 ? "ko" : "en";
+      }
+
+      function applyLang(lang, updateUrl) {
+        var isKo = lang !== "en";
+        var code = isKo ? "ko" : "en";
+        document.documentElement.lang = code;
+        paneKo.hidden = !isKo;
+        paneEn.hidden = isKo;
+
+        buttons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === code ? "true" : "false");
+        });
+
+        document.title = isKo
+          ? "개인정보처리방침 | 개미 수호단 (Ant Guardians)"
+          : "Privacy Policy | Ant Guardians";
+        brandTitle.textContent = isKo
+          ? "개미 수호단 · 법적 고지"
+          : "Ant Guardians · Legal";
+        termsLink.textContent = isKo ? "이용약관 보기" : "Terms of Service";
+        termsLink.href = "./terms.html?lang=" + code;
+        footerCopy.innerHTML = isKo
+          ? '© <span class="ph">타이니 콜로니 게임즈 (Tiny Colony Games)</span> · 개미 수호단 (Ant Guardians) · <a href="./terms.html?lang=ko">이용약관</a>'
+          : '© <span class="ph">Tiny Colony Games</span> · Ant Guardians · <a href="./terms.html?lang=en">Terms of Service</a>';
+
+        try { localStorage.setItem("ant_guardians_legal_lang", code); } catch (e) {}
+        if (updateUrl && window.history && window.history.replaceState) {
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set("lang", code);
+            window.history.replaceState(null, "", url.toString());
+          } catch (e) {}
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-lang"), true);
+        });
+      });
+
+      applyLang(getInitialLang(), false);
+    })();
+  </script>
+</body>
+</html>

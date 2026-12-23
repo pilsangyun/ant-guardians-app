@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>이용약관 | 개미 수호단 (Ant Guardians)</title>
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-alt: #fcfaf6;
+      --text: #1f242d;
+      --text-muted: #5b6472;
+      --border: #e5dfd5;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-border: #f59e0b;
+      --link: #9a3412;
+      --ph-bg: #fff7ed;
+      --ph-border: #fb923c;
+      --ph-text: #9a3412;
+      --shadow: 0 8px 28px rgba(31, 36, 45, 0.06);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #13161b;
+        --surface: #1b2028;
+        --surface-alt: #212731;
+        --text: #eef1f5;
+        --text-muted: #a3aebf;
+        --border: #2e3644;
+        --accent: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.14);
+        --accent-border: rgba(245, 158, 11, 0.45);
+        --link: #fbbf24;
+        --ph-bg: rgba(251, 146, 60, 0.16);
+        --ph-border: rgba(251, 146, 60, 0.55);
+        --ph-text: #fdba74;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .doc-switch {
+      font-size: 13px;
+      color: var(--link);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-weight: 600;
+    }
+
+    .doc-switch:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 28px auto 56px;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 34px;
+    }
+
+    .doc-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    .doc-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 27px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .meta-grid strong { color: var(--text); }
+
+    .notice-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 18px 0 24px;
+      font-size: 14px;
+    }
+
+    .toc {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .toc ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 4px 18px;
+    }
+
+    .toc a {
+      color: var(--link);
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+
+    .toc a:hover { text-decoration: underline; }
+
+    section {
+      margin-top: 28px;
+      scroll-margin-top: 76px;
+    }
+
+    h2 {
+      font-size: 18.5px;
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    p { margin: 8px 0 12px; }
+
+    ul, ol {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    a { color: var(--link); }
+
+    .ph {
+      display: inline-block;
+      background: var(--ph-bg);
+      color: var(--ph-text);
+      border: 1px dashed var(--ph-border);
+      border-radius: 5px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .lang-pane[hidden] { display: none !important; }
+
+    footer {
+      max-width: 880px;
+      margin: 20px auto 0;
+      padding: 0 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .card { padding: 22px 18px; }
+      h1 { font-size: 22px; }
+      h2 { font-size: 17px; }
+      .topbar-inner { padding: 10px 14px; }
+    }
+
+    @media print {
+      .topbar, .toc { display: none; }
+      body { background: #ffffff; color: #000000; }
+      .card { box-shadow: none; border: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-badge" aria-hidden="true">🐜</span>
+        <span id="brand-title">개미 수호단 · 법적 고지</span>
+      </a>
+      <div class="controls">
+        <a id="privacy-link" class="doc-switch" href="./privacy.html">개인정보처리방침 보기</a>
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===================== KOREAN VERSION ===================== -->
+    <article id="pane-ko" class="card lang-pane" lang="ko">
+      <div class="doc-header">
+        <span class="doc-kicker">서비스 이용약관 · Terms of Service</span>
+        <h1>개미 수호단 서비스 이용약관</h1>
+        <div class="meta-grid">
+          <span><strong>서비스명:</strong> 개미 수호단: 땅굴 미로 디펜스 (Ant Guardians)</span>
+          <span><strong>운영자:</strong> <span class="ph">타이니 콜로니 게임즈 (Tiny Colony Games)</span></span>
+          <span><strong>시행일:</strong> <span class="ph">2026년 12월 14일</span></span>
+          <span><strong>문의:</strong> <span class="ph">antguardians.help@gmail.com</span></span>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>이용 전 확인사항:</strong> 본 게임의 진행 데이터는 이용자의 기기(로컬 저장소)에 저장됩니다. 앱 삭제, 브라우저 데이터 초기화, 기기 변경 시 진행 기록과 소모성 가상재화가 소실될 수 있으니 유의해 주세요.
+      </div>
+
+      <nav class="toc" aria-label="목차">
+        <p class="toc-title">목차</p>
+        <ul>
+          <li><a href="#ko-1">제1조 목적 및 정의</a></li>
+          <li><a href="#ko-2">제2조 약관의 효력 및 변경</a></li>
+          <li><a href="#ko-3">제3조 서비스 이용 및 로컬 저장 데이터</a></li>
+          <li><a href="#ko-4">제4조 가상재화 및 유료 상품</a></li>
+          <li><a href="#ko-5">제5조 확률형 아이템 안내</a></li>
+          <li><a href="#ko-6">제6조 청약철회 및 환불</a></li>
+          <li><a href="#ko-7">제7조 광고 서비스</a></li>
+          <li><a href="#ko-8">제8조 금지 행위 및 이용 제한</a></li>
+          <li><a href="#ko-9">제9조 서비스 변경·중단 및 종료</a></li>
+          <li><a href="#ko-10">제10조 지식재산권 및 면책</a></li>
+          <li><a href="#ko-11">제11조 준거법 및 분쟁 해결</a></li>
+        </ul>
+      </nav>
+
+      <section id="ko-1">
+        <h2>제1조 (목적 및 정의)</h2>
+        <p>본 약관은 <span class="ph">타이니 콜로니 게임즈 (Tiny Colony Games)</span>(이하 "운영자")이 모바일 앱, 미니앱(앱인토스) 및 웹 포털을 통해 제공하는 게임 서비스 《개미 수호단: 땅굴 미로 디펜스》(이하 "서비스")의 이용과 관련하여 운영자와 이용자 간의 권리·의무 및 책임 사항을 규정함을 목적으로 합니다.</p>
+        <ul>
+          <li><strong>"이용자"</strong>란 본 약관에 동의하고 서비스를 설치·접속하여 이용하는 모든 개인을 말합니다.</li>
+          <li><strong>"가상재화"</strong>란 서비스 내에서만 사용할 수 있는 다이아, 왕국 골드, 신화석, 인게임 코인·행운석 등 디지털 재화 및 아이템을 말합니다.</li>
+          <li><strong>"유료 상품"</strong>이란 앱 스토어 또는 플랫폼 결제 수단을 통해 유료로 구매하는 패키지, 패스, 기간권, 가상재화 상품을 말합니다.</li>
+        </ul>
+      </section>
+
+      <section id="ko-2">
+        <h2>제2조 (약관의 효력 및 변경)</h2>
+        <ol>
+          <li>이용자가 서비스를 실행하거나 유료 상품을 구매함으로써 본 약관에 동의한 것으로 봅니다.</li>
+          <li>운영자는 관련 법령에 위배되지 않는 범위에서 본 약관을 개정할 수 있습니다. 약관을 변경하는 경우 적용일자 7일 전(이용자에게 불리하거나 중대한 사항은 30일 전)부터 본 페이지 또는 게임 내 공지를 통해 안내합니다.</li>
+          <li>변경된 약관에 동의하지 않는 이용자는 서비스 이용을 중단하고 앱을 삭제할 수 있습니다.</li>
+        </ol>
+      </section>
+
+      <section id="ko-3">
+        <h2>제3조 (서비스 이용 및 로컬 저장 데이터)</h2>
+        <ol>
+          <li>서비스는 별도의 회원가입 없이 무료로 이용할 수 있으며, 일부 부가 콘텐츠는 인앱 결제 또는 광고 시청을 통해 제공될 수 있습니다.</li>
+          <li>게임 진행 기록, 보유 개미·보물, 가상재화 등 모든 플레이 데이터는 별도 클라우드 동기화가 명시된 경우를 제외하고 <strong>이용자 기기 내부(로컬 저장소)</strong>에 저장됩니다.</li>
+          <li>앱 삭제, 브라우저 캐시·사이트 데이터 삭제, 게임 내 '데이터 초기화' 실행, 기기 변경 또는 기기 분실·고장으로 인해 소실된 진행 데이터 및 소모성 가상재화는 운영자의 고의 또는 중대한 과실이 없는 한 복구되지 않습니다.</li>
+        </ol>
+      </section>
+
+      <section id="ko-4">
+        <h2>제4조 (가상재화 및 유료 상품)</h2>
+        <ol>
+          <li>가상재화 및 디지털 아이템은 서비스 내에서만 사용할 수 있는 제한적 이용권이며, 현실 화폐로의 환전, 제3자에 대한 양도·매매·증여·담보 제공이 금지됩니다.</li>
+          <li>영구 비소모성 상품(예: 광고 제거 패스, 왕국 성장 패스)은 동일한 스토어·플랫폼 계정으로 로그인한 상태에서 게임 내 <strong>'구매 내역 복원'</strong> 기능을 통해 재적용할 수 있습니다.</li>
+          <li>소모성 상품(다이아 패키지, 스타터 팩 등) 및 기간권의 이미 사용되었거나 기기 로컬 삭제 등으로 소실된 잔여분은 복원이 제한될 수 있습니다.</li>
+          <li>일부 웹 게임 포털(예: CrazyGames) 빌드에서는 플랫폼 정책에 따라 유료 상품(IAP) 기능이 제공되지 않을 수 있습니다.</li>
+        </ol>
+      </section>
+
+      <section id="ko-5">
+        <h2>제5조 (확률형 아이템 안내)</h2>
+        <p>운영자는 「게임산업진흥에 관한 법률」 등 관련 법령에 따라 유료 또는 유·무료 복합 재화가 투입되는 모든 확률형 아이템(개미 군단 모집, 여왕의 보물 상자 등)의 종류와 획득 확률을 게임 내 상점 화면의 <strong>'확률표'</strong>에 상시 공개합니다. 확률 구조가 변경되는 경우 사전 공지 후 적용합니다.</p>
+      </section>
+
+      <section id="ko-6">
+        <h2>제6조 (청약철회 및 환불)</h2>
+        <ol>
+          <li>이용자는 유료 상품을 구매한 날로부터 <strong>7일 이내</strong>에 해당 상품을 사용하지 않은 경우에 한하여 청약철회(환불)를 요청할 수 있습니다.</li>
+          <li>다음 각 호에 해당하는 경우 「전자상거래 등에서의 소비자보호에 관한 법률」 등 관련 법령에 따라 청약철회가 제한될 수 있으며, 운영자는 결제 전 또는 상품 설명에 이를 안내합니다.
+            <ul>
+              <li>구매 즉시 지급되어 사용되거나 효력이 개시된 상품(예: 지급된 다이아·재화의 일부라도 소비한 경우, 즉시 혜택이 적용된 패스 등)</li>
+              <li>무료로 지급받거나 이벤트·광고 보상으로 획득한 재화 및 아이템</li>
+            </ul>
+          </li>
+          <li>미성년자가 법정대리인의 동의 없이 유료 상품을 결제한 경우, 미성년자 본인 또는 법정대리인은 관련 법령에 따라 결제를 취소할 수 있습니다. 단, 미성년자가 성년자의 결제 수단을 무단 도용하거나 속임수로 성년자임을 믿게 한 경우에는 취소가 제한될 수 있습니다.</li>
+          <li>환불 신청은 결제가 이루어진 플랫폼(Google Play, Apple App Store, 토스 등)의 환불 정책 및 절차를 통해 진행되며, 운영자의 확인이 필요한 경우 주문 번호와 함께 <span class="ph">antguardians.help@gmail.com</span>로 접수할 수 있습니다.</li>
+          <li>환불이 완료된 상품 및 이를 통해 획득한 재화·아이템은 회수될 수 있으며, 부정한 환불 악용 시 서비스 이용이 제한될 수 있습니다.</li>
+        </ol>
+      </section>
+
+      <section id="ko-7">
+        <h2>제7조 (광고 서비스)</h2>
+        <ol>
+          <li>운영자는 무료 서비스 유지 및 개선을 위해 서비스 내에 보상형 광고 및 전면 광고를 게재할 수 있습니다.</li>
+          <li>보상형 광고는 이용자가 직접 시청을 선택한 경우에만 재생됩니다. 광고를 끝까지 시청하지 않고 중도 종료하거나 네트워크 오류로 시청 완료가 확인되지 않은 경우 보상이 지급되지 않을 수 있습니다.</li>
+          <li>광고 클릭을 통해 이동한 제3자 웹사이트·서비스에서의 거래 또는 손해에 대해서는 해당 제3자 제공사가 책임을 부담합니다.</li>
+        </ol>
+      </section>
+
+      <section id="ko-8">
+        <h2>제8조 (금지 행위 및 이용 제한)</h2>
+        <p>이용자는 서비스 이용 시 다음 각 호의 행위를 하여서는 안 됩니다.</p>
+        <ul>
+          <li>로컬 저장 데이터·메모리·클라이언트 코드의 위·변조, 해킹, 리버스 엔지니어링</li>
+          <li>버그 악용, 매크로·자동화 프로그램 등을 통한 비정상적인 재화·보상 획득</li>
+          <li>타인의 결제 수단 도용, 허위 환불 신청 등 결제 관련 부정 행위</li>
+          <li>서비스에 포함된 캐릭터, 그래픽, 사운드, 코드 등 저작물의 무단 복제·배포·상업적 이용</li>
+          <li>서버 과부하 유발 등 서비스의 정상적인 운영을 방해하는 일체의 행위</li>
+        </ul>
+        <p>위반 행위가 확인되는 경우 운영자는 사전 통지 없이 비정상 재화 회수, 온라인 기능 차단, 서비스 이용 제한 등의 조치를 취할 수 있습니다.</p>
+      </section>
+
+      <section id="ko-9">
+        <h2>제9조 (서비스 변경·중단 및 종료)</h2>
+        <ol>
+          <li>운영자는 게임 밸런스 조정, 버그 수정, 플랫폼 정책 준수 등 운영상·기술상 필요에 따라 서비스 내용의 전부 또는 일부를 변경할 수 있습니다.</li>
+          <li>시스템 점검, 천재지변, 플랫폼 장애 등 불가피한 사유로 서비스가 일시 중단될 수 있습니다.</li>
+          <li>사업 종료, 플랫폼 지원 종료 등의 사유로 서비스를 종료하는 경우, 운영자는 종료일로부터 <strong>최소 30일 전</strong>에 게임 내 공지 또는 본 페이지를 통해 사전 안내합니다.</li>
+          <li>서비스 종료 시 이용자가 유료로 구매하여 사용하지 않은 유효 기간 내 유료 재화 및 상품에 대해서는 「전자상거래법」 및 콘텐츠이용자보호지침 등 관련 법령에 따라 환급 또는 보상 절차를 안내합니다.</li>
+        </ol>
+      </section>
+
+      <section id="ko-10">
+        <h2>제10조 (지식재산권 및 면책)</h2>
+        <ol>
+          <li>서비스 내 모든 프로그램, 아트워크, 캐릭터, UI, 음향, 텍스트에 대한 저작권 및 지식재산권은 운영자 또는 정당한 권리자에게 귀속됩니다.</li>
+          <li>운영자는 천재지변, 이용자 기기·네트워크 환경 문제, 제3자 플랫폼(앱 스토어·광고 네트워크)의 장애, 이용자의 귀책사유로 인한 데이터 손실에 대하여 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다.</li>
+        </ol>
+      </section>
+
+      <section id="ko-11">
+        <h2>제11조 (준거법 및 분쟁 해결)</h2>
+        <ol>
+          <li>본 약관의 해석 및 운영자와 이용자 간의 분쟁에는 <strong>대한민국 법률</strong>을 적용합니다.</li>
+          <li>서비스 이용과 관련하여 분쟁이 발생한 경우 양 당사자는 원만한 해결을 위해 성실히 협의하며, 협의가 이루어지지 않을 경우 콘텐츠분쟁조정위원회·한국소비자원 등 공적 분쟁조정기구에 조정을 신청하거나 「민사소송법」에 따른 관할 법원에 제소할 수 있습니다.</li>
+          <li><strong>고객 문의처:</strong> <span class="ph">타이니 콜로니 게임즈 (Tiny Colony Games)</span> · 이메일 <span class="ph">antguardians.help@gmail.com</span></li>
+        </ol>
+        <p><strong>부칙:</strong> 본 이용약관은 <span class="ph">2026년 12월 14일</span>부터 시행됩니다.</p>
+      </section>
+    </article>
+
+    <!-- ===================== ENGLISH VERSION ===================== -->
+    <article id="pane-en" class="card lang-pane" lang="en" hidden>
+      <div class="doc-header">
+        <span class="doc-kicker">Terms of Service · Legal Notice</span>
+        <h1>Ant Guardians Terms of Service</h1>
+        <div class="meta-grid">
+          <span><strong>Service:</strong> Ant Guardians: Maze Defense</span>
+          <span><strong>Operator:</strong> <span class="ph">Tiny Colony Games</span></span>
+          <span><strong>Effective Date:</strong> <span class="ph">December 14, 2026</span></span>
+          <span><strong>Contact:</strong> <span class="ph">antguardians.help@gmail.com</span></span>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>Important Notice:</strong> Game progress in <em>Ant Guardians</em> is saved locally on your device. Uninstalling the app, clearing browser data, resetting data in-game, or switching devices may result in permanent loss of progress and consumable virtual items.
+      </div>
+
+      <nav class="toc" aria-label="Table of Contents">
+        <p class="toc-title">Contents</p>
+        <ul>
+          <li><a href="#en-1">1. Purpose &amp; Definitions</a></li>
+          <li><a href="#en-2">2. Acceptance &amp; Amendments</a></li>
+          <li><a href="#en-3">3. Service Access &amp; Local Save Data</a></li>
+          <li><a href="#en-4">4. Virtual Currency &amp; In-App Purchases</a></li>
+          <li><a href="#en-5">5. Probability-Based (Gacha) Items</a></li>
+          <li><a href="#en-6">6. Withdrawal &amp; Refunds</a></li>
+          <li><a href="#en-7">7. Advertising</a></li>
+          <li><a href="#en-8">8. Prohibited Conduct</a></li>
+          <li><a href="#en-9">9. Service Changes &amp; Termination</a></li>
+          <li><a href="#en-10">10. Intellectual Property &amp; Disclaimers</a></li>
+          <li><a href="#en-11">11. Governing Law &amp; Dispute Resolution</a></li>
+        </ul>
+      </nav>
+
+      <section id="en-1">
+        <h2>1. Purpose &amp; Definitions</h2>
+        <p>These Terms of Service ("Terms") govern your access to and use of the game <em>Ant Guardians: Maze Defense</em> ("Service") provided by <span class="ph">Tiny Colony Games</span> ("Operator", "we", "us") across mobile apps, mini-apps, and web game portals.</p>
+        <ul>
+          <li><strong>"User"</strong> means any individual who installs, accesses, or plays the Service.</li>
+          <li><strong>"Virtual Currency &amp; Items"</strong> means in-game digital currencies (such as Gems, Kingdom Gold, Mythic Stones, Coins, and Lucky Stones) and digital items usable solely within the Service.</li>
+          <li><strong>"Paid Content"</strong> means optional bundles, passes, time-limited packs, or Virtual Currency purchased through platform billing systems.</li>
+        </ul>
+      </section>
+
+      <section id="en-2">
+        <h2>2. Acceptance &amp; Amendments</h2>
+        <ol>
+          <li>By launching the Service or making an in-app purchase, you agree to these Terms.</li>
+          <li>We may revise these Terms when necessary in accordance with applicable law. Changes will be announced at least 7 days in advance (or 30 days in advance for material changes unfavorable to users) on this page or within the Service.</li>
+          <li>If you do not agree to the revised Terms, you may stop using and uninstall the Service.</li>
+        </ol>
+      </section>
+
+      <section id="en-3">
+        <h2>3. Service Access &amp; Local Save Data</h2>
+        <ol>
+          <li>The Service is free to play without account registration, with optional ads and in-app purchases depending on the platform build.</li>
+          <li>Unless cloud synchronization is explicitly provided and enabled, all gameplay data is stored <strong>locally on your device</strong>.</li>
+          <li>We are not responsible for recovering lost progress or consumable virtual items caused by app removal, clearing browser/app storage, using the in-game Reset Data option, or device replacement/damage, except where caused by our willful misconduct or gross negligence.</li>
+        </ol>
+      </section>
+
+      <section id="en-4">
+        <h2>4. Virtual Currency &amp; In-App Purchases</h2>
+        <ol>
+          <li>Virtual Currency and digital items represent a limited, non-transferable license for use solely within the Service. They have no monetary value and cannot be exchanged for cash, sold, traded, or transferred to third parties.</li>
+          <li>Permanent non-consumable purchases (such as Remove Ads or Growth Pass) can be restored on the same store account using the in-game <strong>Restore Purchases</strong> button.</li>
+          <li>Consumable items (such as Gem packs or Starter Packs) and consumed portions of time-limited passes cannot be restored once used or lost due to local data deletion.</li>
+          <li>In-app purchases may be unavailable on certain web portal builds (e.g., CrazyGames) in compliance with platform rules.</li>
+        </ol>
+      </section>
+
+      <section id="en-5">
+        <h2>5. Probability-Based (Gacha) Items</h2>
+        <p>All drop rates for probability-based recruit/chest features (such as Ant Recruit and Queen's Treasure Chest) are transparently disclosed inside the in-game <strong>Drop Rates</strong> screen prior to use. Any adjustments to published rates will be announced beforehand.</p>
+      </section>
+
+      <section id="en-6">
+        <h2>6. Withdrawal &amp; Refunds</h2>
+        <ol>
+          <li>Where permitted by applicable law, you may request a cancellation/refund for unused Paid Content within <strong>7 days</strong> of purchase.</li>
+          <li>Refunds or withdrawal rights may be restricted once digital content has been immediately delivered and partially or fully consumed, or for free/promotional items earned through gameplay or ads, subject to mandatory consumer protection laws in your jurisdiction.</li>
+          <li>Purchases made by minors without the consent of a legal guardian may be cancelled in accordance with applicable law.</li>
+          <li>All payments and refunds are processed through the platform where the purchase occurred (Google Play, Apple App Store, Toss, etc.). For assistance, please contact <span class="ph">antguardians.help@gmail.com</span> with your platform order ID.</li>
+          <li>Refunded items and rewards derived from refunded purchases may be revoked; abusive or fraudulent refund activity may result in access restrictions.</li>
+        </ol>
+      </section>
+
+      <section id="en-7">
+        <h2>7. Advertising</h2>
+        <ol>
+          <li>The Service may display optional rewarded ads and limited interstitial ads to support free gameplay.</li>
+          <li>Rewarded ads play only when voluntarily initiated by you. Closing an ad early or experiencing a network failure before completion may prevent the reward from being granted.</li>
+          <li>We are not responsible for third-party websites, products, or services accessed via advertisements.</li>
+        </ol>
+      </section>
+
+      <section id="en-8">
+        <h2>8. Prohibited Conduct</h2>
+        <p>You agree not to:</p>
+        <ul>
+          <li>Modify, tamper with, hack, or reverse engineer local save data, memory, or game code;</li>
+          <li>Exploit bugs, automation tools, or macros to obtain unauthorized currencies or advantages;</li>
+          <li>Engage in payment fraud, unauthorized chargebacks, or misuse of refund procedures;</li>
+          <li>Copy, redistribute, or commercially exploit any artwork, characters, audio, or code from the Service without permission;</li>
+          <li>Disrupt servers or interfere with normal operation of the Service.</li>
+        </ul>
+        <p>Violations may result in revocation of unauthorized items or restriction of Service access.</p>
+      </section>
+
+      <section id="en-9">
+        <h2>9. Service Changes &amp; Termination</h2>
+        <ol>
+          <li>We may update, rebalance, or modify features of the Service for technical, operational, or policy reasons.</li>
+          <li>Access may be temporarily interrupted due to maintenance, force majeure, or third-party platform outages.</li>
+          <li>If we permanently discontinue the Service, we will provide at least <strong>30 days' advance notice</strong> via in-game announcement or this page. Unused, unexpired paid currencies/items will be handled or refunded in accordance with applicable consumer protection laws.</li>
+        </ol>
+      </section>
+
+      <section id="en-10">
+        <h2>10. Intellectual Property &amp; Disclaimers</h2>
+        <ol>
+          <li>All copyrights, trademarks, graphics, character designs, audio, and software in the Service belong to <span class="ph">Tiny Colony Games</span> or its licensors.</li>
+          <li>To the maximum extent permitted by applicable law, the Service is provided "as is" and we are not liable for indirect losses, device/network issues, or third-party platform outages, except in cases of willful misconduct or gross negligence where required by law.</li>
+        </ol>
+      </section>
+
+      <section id="en-11">
+        <h2>11. Governing Law &amp; Dispute Resolution</h2>
+        <ol>
+          <li>These Terms are governed by the laws of the <strong>Republic of Korea</strong>, without depriving consumers of mandatory protections provided by the laws of their country of residence where applicable.</li>
+          <li>In the event of a dispute, both parties will first seek amicable resolution. Unresolved disputes may be submitted to a competent consumer dispute mediation body or a court of competent jurisdiction under applicable procedural law.</li>
+          <li><strong>Support Contact:</strong> <span class="ph">Tiny Colony Games</span> · <span class="ph">antguardians.help@gmail.com</span></li>
+        </ol>
+        <p><strong>Effective Date:</strong> <span class="ph">December 14, 2026</span></p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <p id="footer-copy">© <span class="ph">타이니 콜로니 게임즈 (Tiny Colony Games)</span> · 개미 수호단 (Ant Guardians) · <a href="./privacy.html">개인정보처리방침</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      var paneKo = document.getElementById("pane-ko");
+      var paneEn = document.getElementById("pane-en");
+      var buttons = document.querySelectorAll(".lang-btn");
+      var brandTitle = document.getElementById("brand-title");
+      var privacyLink = document.getElementById("privacy-link");
+      var footerCopy = document.getElementById("footer-copy");
+
+      function getInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var q = (params.get("lang") || "").toLowerCase();
+          if (q === "ko" || q === "en") return q;
+        } catch (e) {}
+        try {
+          var saved = localStorage.getItem("ant_guardians_legal_lang");
+          if (saved === "ko" || saved === "en") return saved;
+        } catch (e) {}
+        var nav = (navigator.language || "ko").toLowerCase();
+        return nav.indexOf("ko") === 0 ? "ko" : "en";
+      }
+
+      function applyLang(lang, updateUrl) {
+        var isKo = lang !== "en";
+        var code = isKo ? "ko" : "en";
+        document.documentElement.lang = code;
+        paneKo.hidden = !isKo;
+        paneEn.hidden = isKo;
+
+        buttons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === code ? "true" : "false");
+        });
+
+        document.title = isKo
+          ? "이용약관 | 개미 수호단 (Ant Guardians)"
+          : "Terms of Service | Ant Guardians";
+        brandTitle.textContent = isKo
+          ? "개미 수호단 · 법적 고지"
+          : "Ant Guardians · Legal";
+        privacyLink.textContent = isKo ? "개인정보처리방침 보기" : "Privacy Policy";
+        privacyLink.href = "./privacy.html?lang=" + code;
+        footerCopy.innerHTML = isKo
+          ? '© <span class="ph">타이니 콜로니 게임즈 (Tiny Colony Games)</span> · 개미 수호단 (Ant Guardians) · <a href="./privacy.html?lang=ko">개인정보처리방침</a>'
+          : '© <span class="ph">Tiny Colony Games</span> · Ant Guardians · <a href="./privacy.html?lang=en">Privacy Policy</a>';
+
+        try { localStorage.setItem("ant_guardians_legal_lang", code); } catch (e) {}
+        if (updateUrl && window.history && window.history.replaceState) {
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set("lang", code);
+            window.history.replaceState(null, "", url.toString());
+          } catch (e) {}
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-lang"), true);
+        });
+      });
+
+      applyLang(getInitialLang(), false);
+    })();
+  </script>
+</body>
+</html>
